@@ -1,0 +1,75 @@
+<mujoco model="leaper">
+    <compiler angle="degree"/>
+    <option timestep="0.002"/>
+    <default>
+        <geom type="capsule"/>
+        <joint limited="true" armature="1.0" damping="5"/>
+        <position kp="2000" kv="200" forcerange="-400 400" inheritrange="1"/>
+    </default>
+    <worldbody>
+        <geom name="floor" type="plane" size="10 10 .1"/>
+        <body name="torso" pos="0 0 0.506">
+            <freejoint/>
+            <geom type="sphere" size="0.276" mass="95"/>
+            <site name="imu" pos="0 0 0"/>
+            <body name="FL_hip" pos="0.207 0.207 0" euler="0 0 45">
+                <joint name="FL_yaw" axis="0 0 1" range="-30 30"/>
+                <joint name="FL_pitch" axis="0 1 0" range="-40 40"/>
+                <geom name="FL_thigh" fromto="0 0 0 0.493 0 0.414" size="0.0805" mass="7"/>
+                <body name="FL_shin" pos="0.493 0 0.414">
+                    <joint name="FL_knee" axis="0 1 0" range="-30 40"/>
+                    <geom name="FL_shin" fromto="0 0 0 0.191 0 -0.711" size="0.0644" mass="3.5"/>
+                    <geom name="FL_foot" fromto="0.191 0 -0.711 0.207 0 -0.851" size="0.069" mass="1.2"/>
+                    <site name="FL_foot" pos="0.207 0 -0.851"/>
+                </body>
+            </body>
+            <body name="FR_hip" pos="0.207 -0.207 0" euler="0 0 -45">
+                <joint name="FR_yaw" axis="0 0 1" range="-30 30"/>
+                <joint name="FR_pitch" axis="0 1 0" range="-40 40"/>
+                <geom name="FR_thigh" fromto="0 0 0 0.493 0 0.414" size="0.0805" mass="7"/>
+                <body name="FR_shin" pos="0.493 0 0.414">
+                    <joint name="FR_knee" axis="0 1 0" range="-30 40"/>
+                    <geom name="FR_shin" fromto="0 0 0 0.191 0 -0.711" size="0.0644" mass="3.5"/>
+                    <geom name="FR_foot" fromto="0.191 0 -0.711 0.207 0 -0.851" size="0.069" mass="1.2"/>
+                    <site name="FR_foot" pos="0.207 0 -0.851"/>
+                </body>
+            </body>
+            <body name="RL_hip" pos="-0.207 0.207 0" euler="0 0 135">
+                <joint name="RL_yaw" axis="0 0 1" range="-30 30"/>
+                <joint name="RL_pitch" axis="0 1 0" range="-40 40"/>
+                <geom name="RL_thigh" fromto="0 0 0 0.493 0 0.414" size="0.0805" mass="7"/>
+                <body name="RL_shin" pos="0.493 0 0.414">
+                    <joint name="RL_knee" axis="0 1 0" range="-30 40"/>
+                    <geom name="RL_shin" fromto="0 0 0 0.191 0 -0.711" size="0.0644" mass="3.5"/>
+                    <geom name="RL_foot" fromto="0.191 0 -0.711 0.207 0 -0.851" size="0.069" mass="1.2"/>
+                    <site name="RL_foot" pos="0.207 0 -0.851"/>
+                </body>
+            </body>
+            <body name="RR_hip" pos="-0.207 -0.207 0" euler="0 0 -135">
+                <joint name="RR_yaw" axis="0 0 1" range="-30 30"/>
+                <joint name="RR_pitch" axis="0 1 0" range="-40 40"/>
+                <geom name="RR_thigh" fromto="0 0 0 0.493 0 0.414" size="0.0805" mass="7"/>
+                <body name="RR_shin" pos="0.493 0 0.414">
+                    <joint name="RR_knee" axis="0 1 0" range="-30 40"/>
+                    <geom name="RR_shin" fromto="0 0 0 0.191 0 -0.711" size="0.0644" mass="3.5"/>
+                    <geom name="RR_foot" fromto="0.191 0 -0.711 0.207 0 -0.851" size="0.069" mass="1.2"/>
+                    <site name="RR_foot" pos="0.207 0 -0.851"/>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+    <actuator>
+        <position name="FL_yaw" joint="FL_yaw"/>
+        <position name="FL_pitch" joint="FL_pitch"/>
+        <position name="FL_knee" joint="FL_knee"/>
+        <position name="FR_yaw" joint="FR_yaw"/>
+        <position name="FR_pitch" joint="FR_pitch"/>
+        <position name="FR_knee" joint="FR_knee"/>
+        <position name="RL_yaw" joint="RL_yaw"/>
+        <position name="RL_pitch" joint="RL_pitch"/>
+        <position name="RL_knee" joint="RL_knee"/>
+        <position name="RR_yaw" joint="RR_yaw"/>
+        <position name="RR_pitch" joint="RR_pitch"/>
+        <position name="RR_knee" joint="RR_knee"/>
+    </actuator>
+</mujoco>
