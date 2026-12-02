@@ -19,8 +19,14 @@ ARC Raiders의 사족 로봇 Leaper를 참고해 직접 설계한 MuJoCo 모델�
 [`scripts/printmass.py`](scripts/printmass.py): 4초간 시뮬레이션해 자세를 안정시킨 뒤, 질량과 발별 접촉력을 출력합니다.
 
 ```
+몸통         : 95.00 kg
+다리 하나    : 11.70 kg
 전체         : 141.80 kg
-FL / FR / RL / RR 발 접촉력 : 347.8 N (각각)
+
+FL 발 접촉력 : 347.8 N
+FR 발 접촉력 : 347.8 N
+RL 발 접촉력 : 347.8 N
+RR 발 접촉력 : 347.8 N
 몸무게 / 4   : 347.8 N
 ```
 
